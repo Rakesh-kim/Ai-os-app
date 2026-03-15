@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LifeOS AI — Your personal AI life assistant for daily planning, habit tracking, and life guidance." />
+  <title>LifeOS AI — Personal Life Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">🧠</div>
+      <div>
+        <div class="brand-name">LifeOS</div>
+        <div class="brand-tag">AI Assistant</div>
+      </div>
+    </div>
+
+    <div class="nav-section-label">Main</div>
+
+    <div class="nav-item active" data-view="home" id="nav-home">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </div>
+
+    <div class="nav-item" data-view="chat" id="nav-chat">
+      <span class="nav-icon">💬</span>
+      <span>AI Chat</span>
+      <span class="nav-badge" id="chat-badge" style="display:none">1</span>
+    </div>
+
+    <div class="nav-section-label">Productivity</div>
+
+    <div class="nav-item" data-view="planner" id="nav-planner">
+      <span class="nav-icon">📅</span>
+      <span>Daily Planner</span>
+    </div>
+
+    <div class="nav-item" data-view="habits" id="nav-habits">
+      <span class="nav-icon">✅</span>
+      <span>Habits</span>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-pill" id="user-pill">
+        <div class="avatar" id="user-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="user-display-name">You</div>
+          <div class="user-sub">Level 1 · Explorer</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <main id="main">
+
+    <!-- ──────────── HOME VIEW ──────────── -->
+    <section class="view active" id="view-home">
+
+      <div class="greeting-banner">
+        <div class="greeting-emoji" id="greeting-emoji">☀️</div>
+        <div class="greeting-text" id="greeting-text">Good morning!</div>
+        <div class="greeting-sub" id="greeting-sub">Ready to make today count?</div>
+        <div class="greeting-date" id="greeting-date"></div>
+      </div>
+
+      <!-- AI Suggestion -->
+      <div class="ai-suggestion" id="ai-daily-tip" onclick="navigateTo('chat')">
+        <div class="ai-suggestion-icon">✨</div>
+        <div>
+          <div class="ai-suggestion-label">LifeOS AI Tip</div>
+          <div class="ai-suggestion-text" id="daily-tip-text">Loading your personalized tip...</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="quick-btn" onclick="navigateTo('chat')">💬 Ask AI</button>
+        <button class="quick-btn" onclick="navigateTo('planner')">➕ Add Task</button>
+        <button class="quick-btn" onclick="navigateTo('habits')">🔥 Log Habit</button>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid-3" style="margin-bottom:24px">
+        <div class="card stat-purple">
+          <div class="card-label">Tasks Today</div>
+          <div class="card-value" id="stat-tasks">0</div>
+          <div class="card-sub" id="stat-tasks-sub">None yet</div>
+        </div>
+        <div class="card stat-green">
+          <div class="card-label">Habits Done</div>
+          <div class="card-value" id="stat-habits">0</div>
+          <div class="card-sub" id="stat-habits-sub">Keep it up!</div>
+        </div>
+        <div class="card stat-yellow">
+          <div class="card-label">Best Streak</div>
+          <div class="card-value" id="stat-streak">0🔥</div>
+          <div class="card-sub">Days in a row</div>
+        </div>
+      </div>
+
+      <!-- Today's tasks preview -->
+      <div class="section-title">📋 Today's Tasks</div>
+      <div class="card" style="padding:8px 22px">
+        <div id="home-task-preview">
+          <div class="empty-state" style="padding:24px">
+            <div class="empty-icon">📭</div>
+            <p>No tasks yet. <span style="color:var(--accent);cursor:pointer" onclick="navigateTo('planner')">Add one →</span></p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ──────────── CHAT VIEW ──────────── -->
+    <section class="view" id="view-chat">
+      <div class="chat-header">
+        <div class="page-title">AI Chat</div>
+        <div class="chat-status">
+          <div class="chat-status-dot"></div>
+          LifeOS AI is online
+        </div>
+      </div>
+
+      <div id="chat-messages">
+        <!-- Messages injected by JS -->
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-chips" id="chat-chips">
+          <div class="chip" onclick="useChip(this)">Plan my day 📅</div>
+          <div class="chip" onclick="useChip(this)">Study tips 📚</div>
+          <div class="chip" onclick="useChip(this)">Beat procrastination 🚀</div>
+          <div class="chip" onclick="useChip(this)">Healthy habits 💪</div>
+          <div class="chip" onclick="useChip(this)">Manage stress 🧘</div>
+          <div class="chip" onclick="useChip(this)">Set a goal 🎯</div>
+        </div>
+        <div class="chat-input-wrap">
+          <textarea id="chat-input" placeholder="Ask LifeOS AI anything..." rows="1"></textarea>
+          <button class="chat-send-btn" id="chat-send-btn" onclick="sendMessage()">
+            ➤
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────── PLANNER VIEW ──────────── -->
+    <section class="view" id="view-planner">
+      <div class="page-header">
+        <div class="page-title">Daily Planner</div>
+        <div class="page-subtitle">Stay focused and crush your to-do list 🎯</div>
+      </div>
+
+      <!-- Date strip -->
+      <div class="planner-date-strip" id="date-strip"></div>
+
+      <!-- Add task form -->
+      <div class="add-task-form">
+        <input type="text" class="task-input" id="task-input" placeholder="What do you want to accomplish?" maxlength="120" />
+        <select class="priority-select" id="task-priority">
+          <option value="high">🔴 High</option>
+          <option value="medium" selected>🟡 Medium</option>
+          <option value="low">🟢 Low</option>
+        </select>
+        <button class="btn-primary" onclick="addTask()">
+          <span>+</span> Add Task
+        </button>
+      </div>
+
+      <!-- Task list -->
+      <div class="section-title">
+        <span>📋 Tasks</span>
+        <span id="task-count-label" style="font-size:13px;font-weight:500;color:var(--text-muted);margin-left:4px"></span>
+      </div>
+      <div class="task-list" id="task-list"></div>
+    </section>
+
+    <!-- ──────────── HABITS VIEW ──────────── -->
+    <section class="view" id="view-habits">
+      <div class="page-header">
+        <div class="page-title">Habit Tracker</div>
+        <div class="page-subtitle">Small daily actions build extraordinary lives 🔥</div>
+      </div>
+
+      <!-- Add habit form -->
+      <div class="add-habit-form">
+        <select class="habit-emoji-select" id="habit-emoji">
+          <option value="💪">💪</option>
+          <option value="📚">📚</option>
+          <option value="🏃">🏃</option>
+          <option value="💧">💧</option>
+          <option value="🧘">🧘</option>
+          <option value="🥗">🥗</option>
+          <option value="✍️">✍️</option>
+          <option value="😴">😴</option>
+          <option value="🎯">🎯</option>
+          <option value="🎵">🎵</option>
+        </select>
+        <input type="text" class="task-input" id="habit-input" placeholder="Name your habit (e.g. Read 20 mins)" maxlength="60" />
+        <button class="btn-primary" onclick="addHabit()">
+          <span>+</span> Add Habit
+        </button>
+      </div>
+
+      <div class="habits-grid" id="habits-grid"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
